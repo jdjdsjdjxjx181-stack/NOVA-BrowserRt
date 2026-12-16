@@ -121,3 +121,4 @@ jobs:
         with:
           name: NOVA-Browser-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
