@@ -1,0 +1,6 @@
+{
+ "name":"NOVA Browser","short_name":"NOVA","description":"Настраиваемая стартовая страница браузера с локальной аниме-помощницей",
+ "start_url":"./","scope":"./","display":"standalone","orientation":"any",
+ "background_color":"#100e1a","theme_color":"#171326",
+ "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]
+}

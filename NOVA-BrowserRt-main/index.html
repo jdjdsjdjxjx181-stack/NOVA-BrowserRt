@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171326"><meta name="description" content="NOVA Browser — настраиваемый браузер с локальной аниме-помощницей">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="style.css">
+<title>NOVA Browser</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <button class="brand" id="homeBtn" aria-label="На главную"><span class="brand-mark">✦</span><span>NOVA</span></button>
+  <div class="top-actions"><button class="icon-btn" id="newTabBtn" title="Новая вкладка">＋</button><button class="icon-btn" id="tabsBtn" title="Вкладки">▢ <small id="tabCount">1</small></button><button class="icon-btn" id="settingsBtn" title="Настройки">⚙</button></div>
+</header>
+<section class="browserbar">
+  <button class="icon-btn" id="backBtn" title="Назад">‹</button><button class="icon-btn" id="forwardBtn" title="Вперёд">›</button>
+  <form id="searchForm" class="searchbar"><span>⌕</span><input id="address" autocomplete="off" placeholder="Поиск или адрес сайта"><button type="submit">↵</button></form>
+  <button class="icon-btn" id="refreshBtn" title="Обновить">↻</button>
+</section>
+<main id="homeView" class="home-view">
+  <div class="hero">
+    <div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Добро пожаловать<br><span>в NOVA</span></h1>
+    <p>Твой браузер. Твои правила.</p>
+    <form id="heroSearch" class="hero-search"><span>⌕</span><input id="heroInput" placeholder="Что будем искать?"><button>Найти</button></form>
+  </div>
+  <section class="quick-section"><div class="section-head"><h2>Быстрый доступ</h2><button id="addBookmark" class="subtle-btn">＋ Добавить</button></div><div id="bookmarks" class="bookmark-grid"></div></section>
+  <section class="quick-section"><div class="section-head"><h2>Недавно открытые</h2><button id="clearHistory" class="subtle-btn">Очистить</button></div><div id="history" class="history-list"><p class="muted">История пока пуста.</p></div></section>
+  <footer>Поиск выполняется через выбранную поисковую систему. NOVA не собирает историю на сервер.</footer>
+</main>
+<section id="webView" class="web-view hidden"><div class="web-placeholder"><div class="placeholder-icon">✦</div><h2 id="webTitle">Открываем страницу</h2><p>Для безопасной работы сайты открываются в отдельной вкладке браузера.</p><button id="openExternal" class="primary-btn">Открыть сайт</button><button id="backHome" class="subtle-btn">На главную NOVA</button></div></section>
+<aside id="assistant" class="assistant">
+  <div class="assistant-card">
+    <button id="assistantClose" class="assistant-close" aria-label="Свернуть помощницу">×</button>
+    <div class="avatar-wrap"><div class="avatar" id="avatar">✿</div><span class="online-dot"></span></div>
+    <div class="assistant-info"><strong id="assistantName">Юки</strong><small id="assistantMood">Не мешай… но спрашивай.</small></div>
+    <button id="assistantToggle" class="assistant-open" title="Открыть диалог">⌄</button>
+    <button id="assistantManage" class="assistant-manage" title="Управление помощниками">⚙</button>
+  </div>
+  <div id="chatPanel" class="chat-panel hidden"><div class="chat-head"><div><b>Юки · NOVA AI</b><small>Локальный помощник</small></div><button id="chatClose">×</button></div><div id="chatMessages" class="chat-messages"><div class="bubble bot">Хмпф. Я Юки. Могу помочь с поиском, настройками браузера или ответить на простые вопросы. Не думай, что я тут ради тебя!</div></div><form id="chatForm" class="chat-input"><input id="chatText" placeholder="Напиши Юки…" autocomplete="off"><button>➤</button><button type="button" id="speakBtn" title="Озвучить ответ">♫</button></form></div>
+</aside>
+</div>
+<div id="settingsModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">PERSONALIZE</span><h2>Настройки NOVA</h2></div><button class="icon-btn" id="closeSettings">×</button></div>
+<label>Акцентный цвет<input type="color" id="accentColor" value="#a78bfa"></label>
+<label>Тема<select id="themeSelect"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label>
+<label>Обои главной страницы<select id="wallpaperSelect"><option value="anime">Аниме · ночной город</option><option value="space">Космос</option><option value="gradient">Градиент</option></select></label>
+<label>Имя помощницы<input id="nameInput" maxlength="20" value="Юки"></label>
+<label>Аватар помощницы<select id="avatarSelect"><option value="flower">Цветок</option><option value="star">Звезда</option><option value="moon">Луна</option><option value="heart">Сердце</option></select></label>
+<label>Поисковая система<select id="engineSelect"><option value="google">Google</option><option value="duck">DuckDuckGo</option><option value="bing">Bing</option></select></label>
+<label class="toggle-row"><span>Голосовые ответы</span><input type="checkbox" id="voiceEnabled" checked></label>
+<p class="settings-note">Настройки хранятся локально на этом устройстве. Для собственного изображения обоев используй кнопку ниже.</p>
+<label class="upload-label">Свои обои<input type="file" id="wallpaperUpload" accept="image/*"></label>
+<button id="resetSettings" class="subtle-btn full">Сбросить настройки</button>
+</div></div>
+<div id="assistantsModal" class="modal hidden"><div class="modal-card assistant-modal-card">
+  <div class="modal-head"><div><span class="eyebrow">NOVA ASSISTANTS</span><h2>Помощники</h2></div><button class="icon-btn" id="assistantManagerClose">×</button></div>
+  <div class="assistant-manager-layout">
+    <div class="assistant-profile-column"><div id="assistantProfiles" class="assistant-profiles"></div><button id="newAssistant" class="primary-btn full">＋ Создать помощника</button></div>
+    <form id="assistantEditor" class="assistant-editor">
+      <h3 id="assistantEditorTitle">Новый помощник</h3>
+      <label>Имя<input id="profileName" maxlength="24" required placeholder="Например, Юки"></label>
+      <label>Основная иконка<input id="profileMainIcon" type="file" accept="image/*"></label>
+      <label>Иконка гнева <small>(необязательно)</small><input id="profileAngryIcon" type="file" accept="image/*"></label>
+      <label>Иконка радости <small>(необязательно)</small><input id="profileHappyIcon" type="file" accept="image/*"></label>
+      <label>Характер и стиль общения<textarea id="profileCharacter" rows="3" maxlength="1000" required placeholder="Опиши характер и манеру общения помощника"></textarea></label>
+      <label>Заготовленные фразы <small>(по одной на строку)</small><textarea id="profilePhrases" rows="4" maxlength="3000" placeholder="Привет!\nЧем могу помочь?"></textarea></label>
+      <p class="settings-note">В офлайн-режиме помощник использует локальные правила и эти фразы. Это не полноценная языковая модель.</p>
+      <div class="assistant-editor-actions"><button type="button" id="cancelAssistantEdit" class="subtle-btn">Отмена</button><button type="submit" class="primary-btn">Сохранить</button></div>
+      <button type="button" id="deleteAssistant" class="danger-btn hidden">Удалить помощника</button>
+      <p id="assistantEditorError" class="assistant-error" role="alert"></p>
+    </form>
+  </div>
+</div></div>
+<div id="tabsModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h2>Вкладки</h2><button class="icon-btn" id="closeTabs">×</button></div><div id="tabsList"></div><button class="primary-btn full" id="modalNewTab">＋ Новая вкладка</button></div></div>
+<script src="app.js"></script>\n<script src="assistants.js"></script>
+</body></html>
